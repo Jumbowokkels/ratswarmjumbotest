@@ -1,0 +1,1456 @@
+#Missions for Bosnia, Croatia, Dalmatia remains Aviable after forming Shtovakia and Yugoslavia
+
+
+#Balkan Expansion
+Shtovakian_Group_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+		tag = BOS
+		tag = CRO
+		tag = DAL
+		tag = SHT
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	SHT_G1_Rally_behind_the_Ban = {
+		icon = mission_rb_unite_the_clans
+		position = 1
+		required_missions ={
+		
+		}
+		provinces_to_highlight = {
+
+		}
+		Trigger = {
+		army_size = 9
+		num_of_generals = 1
+		}
+		effect = {
+			add_country_modifier = {
+				name = thriving_arms_industry
+				duration = 5475 
+				}
+			bosnia_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			croatia_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			east_adriatic_coast_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			slavonia_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+		}
+	}
+	
+	SHT_G1_Local_Dominance = {
+		icon = mission_expand_inland
+		position = 2
+		required_missions = { SHT_G1_Rally_behind_the_Ban }
+		provinces_to_highlight = {
+			OR = {
+				area = bosnia_area
+				area = croatia_area
+				area = east_adriatic_coast_area
+				area = slavonia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		Trigger = {
+		    num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+				area = bosnia_area
+				area = croatia_area
+				area = east_adriatic_coast_area
+				area = slavonia_area
+				}
+				value = 8
+			}
+		}
+		effect = {
+			custom_tooltip = SHT_distribute_12_base_tax
+			hidden_effect = {
+				for = {
+					amount = 12
+					effect = "
+						random_owned_province = {
+							add_base_tax = 1
+						}
+					"
+				}
+			}
+			add_war_exhaustion = -2
+		}
+	}
+	
+	SHT_G1_Deal_with_Serbia = {
+		icon = capture_adriatic_ports
+		position = 3
+		required_missions = { SHT_G1_Local_Dominance }
+		provinces_to_highlight = {
+		}
+		Trigger = {
+			development_in_provinces = {
+				value = 110
+	    		is_core = ROOT
+			}
+		}
+		effect = {
+			add_adm_power = 100
+				rascia_area = {
+					limit = {
+						NOT = { is_permanent_claim = root }
+						NOT = { is_core = root }
+					}
+				add_permanent_claim = root
+				}
+				serbia_area = {
+					limit = {
+						NOT = { is_permanent_claim = root }
+						NOT = { is_core = root }
+					}
+					add_permanent_claim = root
+				}
+			
+		}
+	}
+	
+	SHT_G1_Claim_Albania = {
+		icon = defeat_the_serbs
+		position = 4
+		required_missions = { SHT_G1_Deal_with_Serbia }
+		provinces_to_highlight = {
+			OR = {
+			area = rascia_area
+			area = serbia_area
+			}
+			NOT = {
+			country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		Trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					area = rascia_area
+					area = serbia_area
+				}
+				value = 6
+			}
+		}
+		effect = {
+			add_mil_power = 100
+			albania_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			3001 = {
+				add_permanent_claim = root
+			}
+			4780 = {
+				add_permanent_claim = root
+			}
+		}
+	}
+	
+	SHT_G1_winter_coats = {
+		icon = mission_rb_conquer_wales
+		position = 5
+		required_missions = { SHT_G1_Claim_Albania }
+		provinces_to_highlight = {
+			OR = { 
+				region = balkan_region
+				region = anatolia_region
+				region = carpathia_region
+			}
+			trade_goods = wool
+		}
+		Trigger = {
+			trade_goods_produced_amount = {
+				trade_goods = wool
+				amount = 5
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = SHT_Woolen_overcoats
+				duration = -1
+			}
+			add_army_professionalism = 0.05
+		}
+	}	
+	
+		SHT_G1_National_Forces = {
+		icon = mission_modern_ottoman_soldiers
+		position = 6
+		required_missions = { SHT_G1_winter_coats }
+		trigger = {
+			OR = {
+				land_forcelimit = 120
+				naval_forcelimit = 100
+			}
+			army_professionalism = 0.40 
+		}
+		effect = {
+		add_country_modifier = {
+				name = SHT_Esteblishment_of_the_National_guard
+				duration = 10950
+			}
+		}
+	}
+	
+	SHT_G1_Hegemony = {
+		icon = balance_of_power
+		position = 7
+		required_missions = { SHT_G2_Greatpower_Politics }
+		trigger = {
+			is_hegemon = yes
+		}
+		effect = {
+		add_splendor = 1600
+		}
+	}
+}
+
+#Early_diplomacy
+Shtovakian_Group_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+		tag = BOS
+		tag = CRO
+		tag = DAL
+		tag = SHT
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	SHT_G2_find_allies = {
+		icon = mission_alliances
+		position = 1
+		required_missions = {
+		}
+		trigger = {
+			num_of_allies = 2
+		}
+		effect = {
+			add_loan = {
+				fixed_interest = 0.5
+				duration = 60
+			}
+			add_loan = {
+				fixed_interest = 0.5
+				duration = 60
+			}
+		}
+	}
+
+	SHT_G2_Religious_Diplomacy = {
+		icon = control_the_church
+		position = 2
+		provinces_to_highlight = {
+		 	is_capital_of = PAP
+		}
+		required_missions = { SHT_G2_find_allies }
+		trigger = {
+			OR = {
+				alliance_with = PAP
+				is_rival = PAP
+				temple = 1
+			}
+		}
+		effect = {
+			country_event = { 
+   				id = flavor_sht.22
+    			days = 1
+				tooltip = SHT_G2_Religious_Diplomacy_TOOLTIP
+			}
+		}
+	}
+
+	SHT_G2_Confirm_Independence = {
+		icon = king_of_hungary
+		position = 3
+		required_missions = { SHT_G2_Religious_Diplomacy }
+		provinces_to_highlight = {
+		 	is_capital_of = HUN
+		}
+		trigger = {
+			OR = {
+				alliance_with = HUN
+				is_rival = HUN
+				total_development = HUN
+			}
+		}
+		effect = {
+			country_event = { 
+   				id = flavor_sht.21
+    			days = 1
+				tooltip = SHT_G2_Confirm_Independence_TOOLTIP
+			}
+			define_advisor = {
+				type = quartermaster
+				skill = 1
+				cost_multiplier = 0.5
+				max_age = 35
+			}
+		}
+	}
+
+	SHT_G2_our_nomadic_heritage = {
+		icon = mission_consolidate_the_state
+		position = 5
+		provinces_to_highlight = {
+			OR = { 
+				area = albania_area
+				province_id = 3001
+				province_id = 4780
+			}
+		}
+		required_missions = { SHT_G2_Confirm_Independence SHT_G1_Claim_Albania }
+		trigger = {
+			albania_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+			3001 = { 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+			4780 = { 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+		}
+		effect = {
+		country_event = { 
+   				id = flavor_sht.23
+    			days = 1
+				tooltip = SHT_G2_our_nomadic_heritage_TOOLTIP
+			}
+		}
+	}
+	
+	SHT_G2_Greatpower_Politics = {
+		icon = mission_empire
+		position = 6
+		required_missions = { SHT_G2_our_nomadic_heritage }
+		trigger = {
+		prestige = 50
+		grown_by_development = 500
+		}
+		effect = {
+			set_government_rank = 3
+			add_country_modifier = {
+				name = growing_economy
+				duration = 10950
+			}
+			set_country_flag = SHT_Yugoslavia
+		}
+	}
+	
+	SHT_G2_Beacon_of_modern_ideas = {
+		icon = mission_rule_of_the_sun
+		position = 7
+		required_missions = { SHT_G2_Greatpower_Politics }
+		trigger = {
+			innovativeness = 90
+			reform_level = 8
+		}
+		effect = {
+			add_country_modifier = {
+				name = SHT_State_without_Bounds
+				duration = -1
+			}
+			set_country_flag = SHT_revolution_inc
+		}
+	}
+}
+
+#tbd
+Shtovakian_Group_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+		tag = BOS
+		tag = CRO
+		tag = DAL
+		tag = SHT
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	SHT_G3_Vitalize_the_Countyside = {
+		icon = dalmatian_conquest
+		position = 1
+		required_missions = {
+		}
+		provinces_to_highlight = {
+      	    country_or_non_sovereign_subject_holds = ROOT
+			NOT = {
+			higher_development_than = 9
+			}
+		}
+		Trigger = {
+			calc_true_if = {
+				all_owned_province = {
+					development = 10
+				}
+				amount = 5
+			}
+		}
+		effect = {
+			Capital_scope = {
+				add_base_manpower = 3
+				add_building = fort_15th
+				add_province_triggered_modifier = SHT_administrative_capital
+			}
+			set_country_flag = SHT_adm_capital
+		}
+	}
+
+	SHT_G3_With_great_power_great_advice = {
+		icon = mission_unite_the_princes
+		position = 4
+		required_missions = { SHT_G3_Vitalize_the_Countyside }
+		trigger = {
+			has_adm_advisor_2 = yes
+			has_dip_advisor_2 = yes
+			has_mil_advisor_2 = yes
+		}
+		effect = {
+		custom_tooltip = SHT_philosopher_tt
+			tooltip = {
+				add_prestige = 40
+			}
+		custom_tooltip = SHT_natural_scientist_tt
+			tooltip = {
+				add_mercantilism = 5
+			}
+		custom_tooltip = SHT_artist_tt
+			tooltip = {
+				change_innovativeness = 2
+			}
+		custom_tooltip = SHT_treasurer_tt
+			tooltip = {
+				add_ruler_personality = lawgiver_personality
+			}
+		custom_tooltip = SHT_theologian_tt
+			tooltip = {
+				change_estate_land_share = {
+  					estate = estate_church
+  					share = -5
+				}
+			}
+		custom_tooltip = SHT_master_of_mint_tt
+			tooltip = {
+				add_inflation = -4
+			}
+		custom_tooltip = SHT_inquisitor_tt
+			tooltip = {
+				add_ruler_personality = inspiring_leader_personality
+			}
+			hidden_effect = {#
+				if = {
+					limit = { philosopher = 2 }
+					add_prestige = 40
+				}
+				else_if = {#
+					limit = { natural_scientist = 2 }
+					add_mercantilism = 5
+				}
+				else_if = {#
+					limit = { artist = 2 }
+					change_innovativeness = 2
+				}
+				else_if = {#
+					limit = { treasurer = 2 }
+					add_ruler_personality = lawgiver_personality
+				}
+				else_if = {#
+					limit = { theologian = 2 }
+						change_estate_land_share = {
+  						estate = estate_church
+  						share = -5
+					}
+				}
+				else_if = {#
+					limit = { master_of_mint = 2 }
+					add_inflation = -4
+				}
+				else_if = {
+					limit = { inquisitor = 2 }
+					add_ruler_personality = inspiring_leader_personality
+				}
+			}
+		}
+	}
+
+	SHT_G3_Court_in_Country = {
+		icon = mission_book_of_royal_degrees
+		position = 5
+		required_missions = { SHT_G3_With_great_power_great_advice }
+		trigger = {
+			courthouse = 15
+		}
+		effect = {
+			change_government_reform_progress = 50
+			add_country_modifier = {
+				name = SHT_Good_Courts_in_our_Country
+				duration = 14600
+			}
+		}
+	}
+	
+	SHT_G3_Absolute_crown_control = {
+		icon = mission_apostolic_kingdom
+		position = 7
+		required_missions = { SHT_G2_Greatpower_Politics SHT_G3_Court_in_Country }
+		trigger = {
+			num_accepted_cultures = 6
+			crown_land_share = 80
+		}
+		effect = {
+			add_country_modifier = {
+				name = SHT_Lands_of_the_Crown
+				duration = -1
+			}
+		}
+	}	
+}
+
+
+Shtovakian_Group_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+		tag = BOS
+		tag = CRO
+		tag = DAL
+		tag = SHT
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	SHT_G3_Banja_luka_or_Vrhbosna = {
+		icon = mission_the_caucasus_rus
+		position = 1
+		required_missions = {
+		}
+		provinces_to_highlight = { 
+			OR = {
+				province_id = 140 #Bosnia
+				province_id = 3002 #Sarajevo
+			}
+		}
+		trigger = {
+		owns_core_province = 140
+		owns_core_province = 3002
+			OR = { 
+				AND ={ 
+					estate_loyalty = {
+    					estate = estate_church 
+    					loyalty = 50
+					}
+					num_of_estate_agendas_completed = {
+  						estate = estate_church 
+    					value = 2
+					}
+				}
+				AND ={ 
+					estate_loyalty = {
+    					estate = estate_nobles 
+    					loyalty = 50
+					}
+					num_of_estate_agendas_completed = {
+  						estate = estate_nobles
+    					value = 2
+					}
+				}
+				AND ={ 
+					estate_loyalty = {
+    					estate = estate_burghers
+    					loyalty = 50
+					}
+					num_of_estate_agendas_completed = {
+  						estate = estate_burghers
+    					value = 2
+					}
+				}
+			}
+		}
+		effect = {
+			country_event = { 
+   				id = flavor_sht.31
+    			days = 1
+				tooltip = SHT_G3_Banja_luka_or_Vrhbosna_TOOLTIP
+			}
+		}
+	}
+
+	SHT_G3_Zagreb_or_Reijka = {
+		icon = mission_eastern_european_city
+		position = 2
+		required_missions = { 
+		}
+		provinces_to_highlight = { 
+			OR = {
+				province_id = 131 #Zagreb
+				province_id = 4752 #Reijka
+			}
+		}
+		trigger = {
+		marketplace = 3
+		owns_core_province = 131
+		owns_core_province = 4752
+		}
+		effect = {
+			country_event = { 
+   				id = flavor_sht.32
+    			days = 1
+				tooltip = SHT_G3_Zagreb_or_Reijka_TOOLTIP
+			}
+		}
+	}
+	
+		SHT_G3_Zadar_or_Dubrovnik = {
+		icon = mission_conquer_andhra_bah
+		position = 1
+		required_missions = {
+		}
+		provinces_to_highlight = { 
+			OR = {
+				province_id = 4753 #Zadar
+				province_id = 137 #Dubrovnik
+			}
+		}
+		trigger = {
+		naval_forcelimit = 22
+		owns_core_province = 4753
+		owns_core_province = 137
+		}
+		effect = {
+			country_event = { 
+   				id = flavor_sht.33
+    			days = 1
+				tooltip = SHT_G3_Zadar_or_Dubrovnik_TOOLTIP
+			}
+		}
+	}
+	
+	SHT_G3_Diverse_Royal_Advisors = {
+		icon = qara_qoyunlu_maragheh_observatory
+		position = 5
+		required_missions = { SHT_G3_With_great_power_great_advice }
+		trigger = {
+		num_of_different_cultures_in_court = 3
+		}
+		effect = {
+			add_country_modifier ={ 
+				name = good_advise #recycled advisorpoolplusone officially its a event modifier
+				duration = -1
+			}
+		}
+	}
+	
+	SHT_G3_Build_manufactories = {
+		icon = mission_have_manufactories
+		position = 6
+		required_missions = { SHT_G3_Court_in_Country }
+		trigger = {
+			num_of_owned_provinces_with = {
+				has_manufactory_trigger = yes 
+				value = 25 
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = SHT_Early_Industries
+				duration = -1
+			}
+		}
+	}	
+}
+
+Shtovakian_Group_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+		is_or_was_tag = { tag = DAL }
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	SHT_G5_DAL_Flow_of_Commerce = {
+		icon = mission_caribbean_cn
+		position = 1
+		required_missions = { }
+		trigger = {
+			num_of_centers_of_trade = 5
+			num_of_admirals = 2
+		}
+		effect = {
+			add_treasury = 300
+			add_inflation = -2
+		}
+	}
+	
+	
+	SHT_G5_DAL_Assemble_a_fleet = {
+		icon = mission_marines
+		position = 2
+		required_missions = { }
+		trigger = {
+		num_of_galley = 10
+		}
+		effect = {
+			apulia_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			naples_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+			add_permanent_claim = root
+			}
+			capital_scope = {
+  				marine_infantry = ROOT
+			}
+			capital_scope = {
+  				marine_infantry = ROOT
+			}
+			capital_scope = {
+  				marine_infantry = ROOT
+			}
+		}
+	}
+	
+	SHT_G5_DAL_Control_Naples = {
+		icon = king_of_naples
+		position = 3
+		required_missions = { SHT_G5_DAL_Assemble_a_fleet }
+		provinces_to_highlight = {
+			OR = {
+			area = apulia_area
+			area = naples_area
+			}
+			NOT = {
+			country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		Trigger = {
+			apulia_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+			naples_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+		}
+		effect = {
+			add_adm_power = 150
+			calabria_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			sicily_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			western_sicily_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+		}
+	}
+	
+	SHT_G5_DAL_Improve_Naples = {
+		icon = invest_in_the_rich_trades
+		position = 4
+		required_missions = { SHT_G5_DAL_Control_Naples }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 121
+				province_id = 2985
+			}
+		}
+		Trigger = {
+			121 = {
+				AND = {
+					has_building = marketplace
+				 	province_has_center_of_trade_of_level = 2
+				}
+			}
+			2985 = {
+				AND = {
+					has_building = marketplace
+				 	province_has_center_of_trade_of_level = 2
+				}
+			}
+		}
+		effect = {
+			add_dip_power = 200
+			add_country_modifier = {
+				name = SHT_DAL_Maritime_Economy
+				duration = -1
+			}
+		}
+	}
+		
+	SHT_G5_DAL_Control_Sicily = {
+		icon = mission_mediterranean_islands
+		position = 5
+		required_missions = { SHT_G5_DAL_Improve_Naples }
+		provinces_to_highlight = {
+			OR = {
+			area = sicily_area
+			area = western_sicily_area
+			area = calabria_area
+			}
+			NOT = {
+			country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		Trigger = {
+			sicily_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+			western_sicily_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+			calabria_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+		}
+		effect = {
+			add_adm_power = 150
+			corsica_sardinia_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			baleares_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			aegean_archipelago_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			baleares_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			163 = {
+				add_permanent_claim = root
+			}
+			321 = {
+				add_permanent_claim = root
+			}
+			142 = {
+				add_permanent_claim = root
+			}
+			4698 = {
+				add_permanent_claim = root
+			}
+			2954 = {
+				add_permanent_claim = root
+			}
+		}
+	}
+	
+	SHT_G5_DAL_Trade_in_italy = {
+		icon = establish_client_states
+		position = 6
+		required_missions = { SHT_G5_DAL_Control_Sicily }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 333 
+				province_id = 4559
+				province_id = 4560
+				province_id = 1247
+				province_id = 126
+				province_id = 2954
+				province_id = 142
+				province_id = 4698
+				province_id = 163
+				province_id = 321
+				province_id = 164
+				province_id = 320
+				province_id = 2348
+				province_id = 3003
+				province_id = 4700
+			}			
+		}
+		Trigger = {
+			calc_true_if = {
+				amount = 8
+					owns_core_province  = 333  
+					owns_core_province  = 4559
+					owns_core_province  = 4560
+					owns_core_province  = 1247
+					owns_core_province  = 126
+					owns_core_province  = 2954
+					owns_core_province  = 142
+					owns_core_province  = 4698
+					owns_core_province  = 163
+					owns_core_province  = 321
+					owns_core_province  = 164
+					owns_core_province  = 320
+					owns_core_province  = 2348
+					owns_core_province  = 3003
+					owns_core_province  = 4700	
+			}
+		}
+		effect = {
+			custom_tooltip = SHT_DAL_ITA_HUBS
+			for = {
+				amount = 8
+					effect = "
+						random_owned_province = {
+							limit = {
+							region = italy_region
+							}
+							add_province_modifier = {
+								name = dominant_trade_hub
+								duration = -1 
+							}
+						}
+					"
+			}
+		}
+	}
+	
+	SHT_G5_DAL_Naval_bases = {
+		icon = ven_navy_mission_2
+		position = 6
+		required_missions = { SHT_G5_DAL_Trade_in_italy }
+		provinces_to_highlight = {
+		}
+		Trigger = {
+			num_of_special_units = { 
+				special_unit_category = marines
+				type = infantry
+				value = 80
+			}
+			impressment_offices = 10
+		}
+		effect = {	
+			add_country_modifier ={ 
+				name = SHT_DAL_Modern_Marines
+				duration = -1
+			}		
+		}
+	}
+}
+
+Shtovakian_Group_6 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+		is_or_was_tag = { tag = CRO }
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	SHT_G5_CRO_Renovate_Zagreb = {
+		icon = eastern_catholicization
+		position = 1
+		required_missions = {
+		}
+		provinces_to_highlight = {
+			province_id = 131
+			NOT = {
+				has_tax_building_trigger = yes
+				has_trade_building_trigger = yes
+			}
+		}
+		trigger = {
+			131 = {
+				development = 20
+				has_tax_building_trigger = yes
+				has_trade_building_trigger = yes
+			}
+		}
+		effect = {
+			131 = {
+				add_building = university
+			}
+			change_innovativeness = 2
+		}
+	}
+	
+	SHT_G5_CRO_Prepare_an_incursion = {
+		icon = mission_break_the_tatar_yoke
+		position = 2
+		required_missions = { }
+		Trigger = {
+			cavalry_fraction = 0.25
+			OR = {
+				army_size_percentage = 1.2
+				land_forcelimit = 18
+			}
+		}
+		effect = {
+			add_spy_network_in = {
+    			who = HUN
+    			value = 50
+			}
+			create_general = { tradition = 60 }
+			add_yearly_manpower = 1
+		}
+	}
+	
+	SHT_G5_CRO_Control_the_Danube_plains = {
+		icon = mission_destroy_the_hungarians
+		position = 3
+		required_missions = { SHT_G5_CRO_Prepare_an_incursion }
+		provinces_to_highlight = {
+			OR = {
+			area = alfold_area
+			area = transdanubia_area
+			}
+			NOT = {
+			country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		Trigger = {
+			alfold_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+			transdanubia_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+		}
+		effect = {
+			southern_transylvania_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			transylvania_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			slovakia_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+		}
+	}
+	
+	SHT_G5_CRO_Foreign_residents = {
+		icon = mission_late_ottoman_reforms
+		position = 4
+		required_missions = { SHT_G5_CRO_Control_the_Danube_plains }
+		provinces_to_highlight = {
+			OR = { 
+				region = carpathia_region
+				region = balkan_region
+			}
+			development = 10
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+					OR = { 
+						region = carpathia_region
+						region = balkan_region
+					}
+				development = 10
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = SHT_CRO_Gosti_Residents
+				duration = 18250
+			}
+		}
+	}
+	
+	SHT_CRO_G5_Control_Hungary = {
+		icon = mission_recover_nitrava
+		position = 5
+		required_missions = { SHT_G5_CRO_Foreign_residents }
+		provinces_to_highlight = {
+			OR = {
+				area = southern_transylvania_area
+				area = transylvania_area
+				area = slovakia_area
+			}
+			NOT = {
+			country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		Trigger = {
+			southern_transylvania_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+			transylvania_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+			slovakia_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+		}
+		effect = {
+			add_dip_power = 200
+			153 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = -1
+					power = 120
+					key = SHT_Holding_Hungary
+				}
+			}
+			wallachia_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			moldavia_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+		}
+	}
+	
+	SHT_CRO_G5_Prosperous_Lands = {
+		icon = a_strong_government
+		position = 6
+		required_missions = { SHT_CRO_G5_Control_Hungary }
+		provinces_to_highlight = {
+			OR = {
+				region = carpathia_region
+				region = balkan_region
+			}
+			development = 20
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+		Trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+					OR = { 
+						region = carpathia_region
+						region = balkan_region
+					}
+				development = 20
+			}
+		}
+		effect = {
+			add_country_modifier = {
+			name = SHT_CRO_Cavalry
+			duration = -1
+			}
+		}
+	}
+}
+
+
+Shtovakian_Group_7 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+		is_or_was_tag = { tag = BOS }
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	
+	SHT_G5_BOS_Affirm_Papal_loyalty = {
+		icon = mission_religious
+		position = 1
+		required_missions = {
+		}
+		trigger = {
+			OR = {
+				papal_influence = 30
+				NOT = { dominant_religion = catholic }
+			}
+		}
+		effect = {
+			capital_scope = { add_cardinal = yes }
+			add_stability = 1
+			add_inflation = -2
+		}
+		
+	}
+	
+	SHT_G5_BOS_Stable_Government = {
+		icon = mission_strengthen_the_vegvar
+		position = 2
+		required_missions = { }
+		provinces_to_highlight = {
+			region = balkan_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = balkan_region
+				value = 18
+			}
+			manpower_percentage = 0.50
+			NOT = { war_exhaustion = 1 }
+		}
+		effect = {
+			add_yearly_manpower = 2
+			add_adm_power = 150
+			bulgaria_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			macedonia_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+			northern_greece_area = {
+				limit = {
+					NOT = { is_permanent_claim = root }
+					NOT = { is_core = root }
+				}
+				add_permanent_claim = root
+			}
+		}
+	}
+	
+	SHT_G5_BOS_All_faiths_victorious = {
+		icon = mission_non-western_soldiers
+		position = 3
+		provinces_to_highlight = {
+			country_or_non_sovereign_subject_holds = ROOT
+			has_building = barracks
+		}
+		required_missions = { SHT_G5_BOS_Stable_Government }
+		trigger = {
+			at_war_with_religious_enemy = yes
+			barracks = 5
+		}
+		effect = {
+			add_country_modifier = {
+			name = SHT_BOS_universal_freedoms
+			duration = -1
+			}
+		}
+	}
+	
+	SHT_G5_BOS_Control_Balkans = {
+		icon = mission_balkan_conquest
+		position = 4
+		required_missions = { SHT_G5_BOS_All_faiths_victorious }
+		provinces_to_highlight = {
+			OR = {
+				area = macedonia_area
+				area = northern_greece_area
+				area = bulgaria_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					area = macedonia_area
+					area = northern_greece_area
+					area = bulgaria_area
+				}
+				value = 10
+			}
+		}
+		effect = {
+			balkan_region = { 
+						limit = { 
+							NOT = { owned_by = ROOT } 
+							NOT = { is_core = ROOT } 
+						}
+						add_permanent_claim = ROOT 
+					}
+			add_country_modifier = {
+				name = SHT_BOS_Greater_Bosnian_Road_Network
+				duration = -1
+			}
+		}
+	}	
+
+	SHT_G5_BOS_Balkan_Economic_union = {
+		icon = mission_finest_carpets
+		position = 5
+		required_missions = { SHT_G5_BOS_Control_Balkans }
+		provinces_to_highlight = {
+			region = balkan_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = balkan_region
+				value = 45
+			}
+			OR = {
+				mercantilism = 40
+				production_efficiency = 0.50
+				gold_income = 10
+			}
+		}
+		effect = {
+			anatolia_region = { 
+				limit = { 
+					NOT = { owned_by = ROOT } 
+					NOT = { is_core = ROOT } 
+				}
+			add_permanent_claim = ROOT 
+			}
+			add_years_of_owned_provinces_production_income = {
+				years = 5
+  				trigger = {
+        			OR = {
+           				trade_goods = cloth
+          				trade_goods = salt
+					}
+        		}
+				custom_tooltip = BOS_CLOTH_SALT_DESC
+			}
+			137 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = -1
+					power = 150
+					key = SHT_Holding_Balkans
+				}
+			}
+			
+		}
+    }
+
+	SHT_G5_BOS_Turkish_Bombards = {
+		icon = mission_guns_of_urban
+		position = 6
+		provinces_to_highlight = {
+			OR = {
+				trade_goods = copper
+				trade_goods = iron
+			}
+		}
+		required_missions = { SHT_G5_BOS_Balkan_Economic_union }
+		trigger = {
+			num_accepted_cultures = 6
+			num_of_regiments_at_full_drill = 60
+			OR = {
+				trade_goods_produced_amount = {
+				trade_goods = copper
+				amount = 6
+				}
+				trade_goods_produced_amount = {
+				trade_goods = iron
+				amount = 6
+				}
+			}
+			
+		}
+		effect = {
+			add_country_modifier = {
+				name = SHT_BOS_adopt_turkish_bombards
+				duration = -1
+			}
+		}
+	}
+}

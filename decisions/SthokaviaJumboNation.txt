@@ -1,0 +1,60 @@
+country_decisions = {
+	Unite_the_Balkan_dialects = {
+			major = yes
+			potential = {
+				OR = {
+				tag = BOS
+				tag = CRO
+				tag = DAL
+				}
+			}
+			provinces_to_highlight = {
+			OR = {
+				province_id = 4753 #Zadar
+				province_id = 137 #Ragusa
+				province_id = 140 #Bosnia
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+			}
+			allow = {
+				num_of_cities = 12
+				is_at_war = no
+			    is_free_or_tributary_trigger = yes
+				owns_core_province = 131 #Zagreb
+			    owns_core_province = 4753 #Zadar
+			    owns_core_province = 140 #Bosnia
+			}
+			effect = {
+				set_country_flag = Proto_Yugoslavia
+				Change_tag = SHT
+				on_change_tag_effect = yes
+			    remove_non_electors_emperors_from_empire_effect = yes
+				set_government_rank = 2
+				add_country_modifier = {
+					name = "centralization_modifier"
+					duration = 7300
+				}
+				add_prestige = 20
+			}
+		}
+}
+
+rename_to_Yugoslavia = {
+		potential = {
+			tag = SHT
+			has_country_flag = SHT_Yugoslavia
+		}
+		allow = {
+			is_at_war = no
+		}
+		effect = {
+			override_country_name = Yugoslavia_STRING
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_importance = 0
+}

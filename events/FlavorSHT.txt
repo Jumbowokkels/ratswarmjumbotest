@@ -1,0 +1,376 @@
+########################################
+# Events for Shtokavia
+#
+# written by Jumbowokkels
+########################################
+
+namespace = flavor_sht
+normal_or_historical_nations = yes
+
+#SHT Confirm Independence
+country_event = {
+	id = flavor_sht.21
+	title = flavor_sht.21.t
+	desc = flavor_sht.21.d
+	picture = DIPLOMACY_SIGNING_eventPicture
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = flavor_sht.21.a
+		trigger = { exists = HUN }
+		add_historical_friend = HUN
+		HUN = { add_historical_friend = ROOT }
+		add_favors = {
+ 			who = HUN
+  			amount = 10
+		}
+	}
+	
+	option = {
+		name = flavor_sht.21.b
+		transdanubia_area = {
+			limit = {
+						NOT = { is_permanent_claim = root }
+						NOT = { is_core = root }
+			}
+			add_permanent_claim = root
+		}
+		alfold_area = {
+			limit = {
+						NOT = { is_permanent_claim = root }
+						NOT = { is_core = root }
+			}
+			add_permanent_claim = root
+		}
+	}
+	
+	option = {
+	name = flavor_sht.21.c
+	add_prestige = 15
+	}
+}
+
+#SHT Religious diplomacy
+country_event = {
+	id = flavor_sht.22
+	title = flavor_sht.22.t
+	desc = flavor_sht.22.d
+	picture = COUNCIL_TRENT_eventPicture
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = flavor_sht.22.a
+		trigger = { exists = PAP }
+		add_historical_friend = PAP
+		PAP = { add_historical_friend = ROOT }
+		add_papal_influence = 20
+		add_favors = {
+			who = PAP
+  			amount = 10
+		}
+	}
+	
+	option = {
+		name = flavor_sht.22.b
+		lazio_area = {
+			limit = {
+						NOT = { is_permanent_claim = root }
+						NOT = { is_core = root }
+			}
+			add_permanent_claim = root
+		}
+		central_italy_area = {
+			limit = {
+						NOT = { is_permanent_claim = root }
+						NOT = { is_core = root }
+			}
+			add_permanent_claim = root
+		}
+		set_country_flag = general_flag_Rome_flag
+	}
+	
+	option = {
+		name = flavor_sht.22.c
+		add_adm_power = 30
+		add_years_of_income = 0.5
+	}
+}
+
+#SHT Cultural Heritage
+country_event = {
+	id = flavor_sht.23
+	title = flavor_sht.23.t
+	desc = flavor_sht.23.d
+	picture = WESTERNISATION_eventPicture
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = flavor_sht.23.a
+		add_country_modifier = {
+			name = SHT_Strict_Administration
+			duration = 9125
+		}
+		1766 = { 
+			add_culture_construction = {
+  				speed = 1
+  				cost = 0
+			}
+		}
+	}
+	
+	option = {
+	name = flavor_sht.23.b
+		add_country_modifier = {
+			name = SHT_Loose_Administration
+			duration = 9125
+		}
+		1766 = { 
+  			add_nationalism = -5
+			add_base_production = 1
+		}
+	}
+	
+	option = {
+	name = flavor_sht.23.c
+		add_country_modifier = {
+			name = SHT_Open_Administration
+			duration = 9125
+		}
+		1766 = { 
+			add_local_autonomy = 10
+			add_base_production = 2
+		}
+	}
+}
+
+#Banja luka or Vrhbosna
+country_event = {
+	id = flavor_sht.31
+	title = flavor_sht.31.t
+	desc = flavor_sht.31.d
+	picture = CASTLE_eventPicture
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = flavor_sht.31.a
+			3002 = {
+				add_base_manpower = 4
+				add_building = barracks
+				add_building = regimental_camp
+			}	
+	}
+	
+	option = {
+		name = flavor_sht.31.b
+		140 = { 
+			add_province_modifier = { 
+				name = SHT_Banja
+				duration = -1
+				desc = SHT_Banja_tooltip
+			}
+		}
+		140 = { 
+		center_of_trade = 1
+		}
+	}
+	
+}
+
+
+#Zagreb or Reijka
+country_event = {
+	id = flavor_sht.32
+	title = flavor_sht.32.t
+	desc = flavor_sht.32.d
+	picture = CITY_VIEW_eventPicture
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = flavor_sht.32.a
+		4752 = {
+			add_base_manpower = 4
+			add_building = shipyard
+			add_building = dock
+		}
+	}
+	
+	option = {
+		name = flavor_sht.32.b
+		131 = { 
+			add_province_modifier = {
+				name = SHT_Zagreb
+				duration = -1
+				desc = SHT_Zagreb_tooltip
+			}
+		}
+		131 = {
+		center_of_trade = 1
+		}
+	}
+	
+}
+
+#Zadar or Dubrovnik
+country_event = {
+	id = flavor_sht.33
+	title = flavor_sht.33.t
+	desc = flavor_sht.33.d
+	picture = HARBOUR_eventPicture
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = flavor_sht.m2.a
+		137 = {
+			add_base_manpower = 4
+			add_building = fort_15th
+			add_building = workshop
+		}
+		
+	}
+	
+	option = {
+		name = flavor_sht.33.b
+		4753 = { 
+			add_province_modifier = { 
+				name = SHT_Zadar
+				duration = -1
+				desc = SHT_Zadar_tooltip
+			}
+		}
+		4753 = {
+			center_of_trade = 1
+		}
+	}
+}
+
+#historicals : 
+#Nikola Šubić Zrinski 1507
+country_event = {
+	id = flavor_sht.101
+	title = flavor_sht.101.t
+	desc = flavor_sht.101.d
+	picture = JURAJ_JANOSIK_eventPicture
+	
+	fire_only_once = yes
+
+	trigger = {
+		tag = SHT
+		any_owned_province = {
+			area = croatia_area
+		}
+		is_year = 1537
+	}
+
+	mean_time_to_happen = {
+		months = 12
+	}
+
+	option = {
+		name = flavor_sht.101.a
+		define_advisor = {
+			type = army_reformer
+			culture = croatian
+			religion = catholic
+			name = "Nikola IV Zrinski"
+			discount = yes
+			skill = 3
+		}
+	}
+}
+
+
+#Juraj Dalmatinac 1410 
+country_event = {
+	id = flavor_sht.102
+	title = flavor_sht.102.t
+	desc = flavor_sht.102.d
+	picture = BYZ_ADVISOR_eventPicture
+	
+	fire_only_once = yes
+
+	trigger = {
+		tag = SHT
+		is_at_war = no
+		is_year = 1460
+	}
+
+	mean_time_to_happen = {
+		months = 12
+	}
+
+	option = {
+		name = flavor_sht.102.a
+		define_advisor = {
+			type = artist
+			culture = dalmatian
+			religion = catholic
+			name = "Juraj Dalmatinac"
+			discount = yes
+			skill = 1
+		}
+	}
+}
+
+#Andrija Medulić 1510/1515 
+country_event = {
+	id = flavor_sht.103
+	title = flavor_sht.103.t
+	desc = flavor_sht.103.d
+	picture = ADVISOR_eventPicture
+	
+	fire_only_once = yes
+
+	trigger = {
+		tag = SHT
+		is_at_war = no
+		is_year = 1540
+	}
+
+	mean_time_to_happen = {
+		months = 12
+	}
+
+	option = {
+		name = flavor_sht.103.a
+		define_advisor = {
+			type = artist
+			culture = croatian
+			religion = catholic
+			name = "Andrija Medulic"
+			discount = yes
+			skill = 3
+		}
+	}
+}
+
+
+
+
+#stack_of_neat_pictures
+#growingtabacco
+#south_slavic_COLONIZATION_eventPicture
+#CONSTANTINOPLE_eventPicture
+#JURAJ_JANOSIK_eventPicture
+#DECLARATION_INDEPENDENCE_eventPicture
+#USA_EXPLORERS_eventPicture
+#WITCHTRIAL_eventPicture
+#REFUGEES_ESCAPING_eventPicture
+#PRINCELY_PALACE_TRANSYLVANIA_eventPicture
+#SENCRATIC_ALTER_eventPicture
+#MILITARISTICALLY_TALENTED_RULER_eventPicture
+#south_slavic_ANGRY_MOB_eventPicture
+#south_slavic_RELIGIOUS_TURMOIL_eventPicture
+#south_slavic_RELIGION_eventPicture
+#HEIR_AND_FOREIGN_ADVISOR_eventPicture
+#TRADE_GOODS_eventPicture
+#URBANIZATION_eventPicture
+#GUILLOTINE_eventPicture
+#EMPEROR_eventPicture
+#ARTILLERY_eventPicture
+
